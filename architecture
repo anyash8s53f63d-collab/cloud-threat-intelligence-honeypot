@@ -1,31 +1,25 @@
-FLOWCHAT OF WORKING OF THE PROJECT: 
-                    INTERNET
-                        │
-                 ┌──────▼──────┐
-                 │ Cloud Honeypot│
-                 │      Azure   │
-                 └──────┬───────┘
-                        │
-              Authentication / Network
-                    Logs + Events
-                        │
-                 ┌──────▼──────┐
-                 │ Log Pipeline │
-                 │  Collection  │
-                 └──────┬───────┘
-                        │
-               |─────────▼─────────┐
-               |    Detection       |
-               | Microsoft Sentinel |
-               |─────────┬─────────┘
-                        │
-            ┌───────────┼───────────┐
-            ▼           ▼           ▼
-        Detection    Threat Intel  Dashboard
-         Rules          Enrichment   & Reports
-            │
-            ▼
-      ┌───────────────┐
-      │ SOC Alert     │
-      │ Investigation │
-      └───────────────┘
+Public attackers → Azure NSG (intentionally allow all) → Honeypot VM (firewall disabled)
+                                                              ↓
+                                                    Windows Security Log (Event ID 4625)
+                                                              ↓
+                                                    Azure Monitor Agent (AMA)
+                                                              ↓
+                                                    Data Collection Rule (DCR)
+                                                              ↓
+                                                    Log Analytics Workspace
+                                                              ↓
+                                                    Microsoft Sentinel (SIEM)
+                                                              ↓
+                                          KQL queries + GeoIP Watchlist enrichment
+                                                              ↓
+                                                    Sentinel Workbook (attack map)
+
+
+
+Final Checklist Before Publishing
+□ Replace all [fill in] placeholders in the README with your real data             DONE:  26-DEC-2026
+□ Upload the architecture diagram and attack map screenshots
+□ Run KQL queries in Sentinel and save them as .kql files
+□ Include clear cost warnings and resource cleanup steps
+□ Do not leak real credentials, subscription IDs, tenant IDs, or public IPs unless intended
+□ Add a LICENSE, MIT is fine
